@@ -6,7 +6,8 @@ export type ProjectArtId =
   | 'marginalia'
   | 'humanism'
   | 'faith'
-  | 'hansard';
+  | 'hansard'
+  | 'studio';
 
 interface ProjectArtworkProps {
   id: ProjectArtId;
@@ -196,6 +197,18 @@ export const ProjectArtwork: React.FC<ProjectArtworkProps> = ({ id, isRenoir }) 
           />
           <circle cx="24" cy="24" r="5.5" fill={isRenoir ? '#d97706' : '#dc2626'} opacity="0.68" />
           <circle cx="24" cy="24" r="1.8" fill={isRenoir ? '#180a07' : '#f1efeb'} opacity="0.9" />
+        </svg>
+      );
+
+    case 'studio':
+      // Dramatise Studio: Cinematic glowing frame / creative shutter & art core
+      return (
+        <svg viewBox="0 0 48 48" className="w-full h-full" aria-hidden="true">
+          <rect width="48" height="48" fill={isRenoir ? '#140c1c' : '#f0ebf8'} />
+          <circle cx="24" cy="24" r="14" fill={isRenoir ? '#2e1065' : '#e0e7ff'} opacity="0.6" />
+          <rect x="14" y="14" width="20" height="20" rx="3" fill="none" stroke={isRenoir ? '#a855f7' : '#7c3aed'} strokeWidth="1.5" opacity="0.85" />
+          <circle cx="24" cy="24" r="5" fill={isRenoir ? '#eab308' : '#7c3aed'} opacity="0.8" />
+          <circle cx="31" cy="17" r="2" fill={isRenoir ? '#f43f5e' : '#ec4899'} opacity="0.85" />
         </svg>
       );
   }

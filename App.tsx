@@ -141,12 +141,15 @@ const TRANSLATIONS = {
     glenHansardProject: "In memory of Glen Hansard",
     marginaliaProject: "Marginalia",
     humanismProject: "Liberal Foundations",
+    studioProject: "Dramatise Studio",
     oracleDesc: "AI-powered engine for knowledge & philosophical council",
     dreamDesc: "Jungian dream analysis & subconscious symbol interpreter",
     faithDesc: "Interactive journey & artistic digital experiment",
     hansardDesc: "Musical tribute & interactive tribute project",
     marginaliaDesc: "Book search engine & literary discovery",
     humanismDesc: "Investigation into the roots of humanistic ideas and ideals",
+    studioDesc: "Creative studio & digital arts platform",
+    featuredBadge: "Featured",
     goToMusic: "Go to Music",
     goToBook: "Go to Book",
     goToInstructions: "Go to instructions",
@@ -206,12 +209,15 @@ const TRANSLATIONS = {
     glenHansardProject: "Памяти Глена Хансарда",
     marginaliaProject: "Marginalia",
     humanismProject: "Либеральные основы",
+    studioProject: "Dramatise Studio",
     oracleDesc: "ИИ-поисковик знаний и философского совета",
     dreamDesc: "Юнгианский анализ сновидений и символов подсознания",
     faithDesc: "Интерактивное путешествие и цифровой арт-проект",
     hansardDesc: "Музыкальное посвящение и трибьют-проект",
     marginaliaDesc: "Поисковая система по книгам и литературе",
     humanismDesc: "Исследование истоков гуманистических идей и идеалов",
+    studioDesc: "Креативная студия и платформа цифрового искусства",
+    featuredBadge: "Избранное",
     goToMusic: "Перейти к музыке",
     goToBook: "Перейти к книге",
     goToInstructions: "Инструкции",
@@ -1377,38 +1383,60 @@ export const App: React.FC = () => {
                   index: '03',
                   title: t.marginaliaProject,
                   desc: t.marginaliaDesc,
-                  href: 'https://marginalia.cloud.run/',
+                  href: 'https://marginaliaread.com',
+                  highlight: true,
+                },
+                {
+                  id: 'studio' as ProjectArtId,
+                  index: '04',
+                  title: t.studioProject,
+                  desc: t.studioDesc,
+                  href: 'https://studio.dramatise.site',
+                  highlight: true,
                 },
                 {
                   id: 'humanism' as ProjectArtId,
-                  index: '04',
+                  index: '05',
                   title: t.humanismProject,
                   desc: t.humanismDesc,
                   href: 'https://lib-basics.onrender.com/',
                 },
                 {
                   id: 'faith' as ProjectArtId,
-                  index: '05',
+                  index: '06',
                   title: t.faithProject,
                   desc: t.faithDesc,
                   href: 'http://post-modern.onrender.com',
                 },
                 {
                   id: 'hansard' as ProjectArtId,
-                  index: '06',
+                  index: '07',
                   title: t.glenHansardProject,
                   desc: t.hansardDesc,
                   href: 'https://hansard.onrender.com',
                 },
               ]).map((project) => {
                 const cardClasses = `group relative overflow-hidden flex items-center gap-3.5 p-3 rounded-xl border text-left transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.035] hover:-translate-y-0.5 active:scale-[0.99] hover:z-10 cursor-pointer focus-visible:outline-none focus-visible:ring-2 ${
-                  isRenoir
-                    ? 'border-amber-500/15 bg-[#150806]/80 text-amber-100 hover:border-white/40 hover:bg-[#24100c] hover:shadow-[0_0_28px_-2px_rgba(255,255,255,0.28),0_14px_28px_-8px_rgba(0,0,0,0.65)] focus-visible:ring-white/60'
-                    : 'border-black/10 bg-[#f6f5f2]/85 text-black hover:border-white hover:bg-white hover:shadow-[0_0_28px_rgba(255,255,255,0.95),0_14px_30px_-8px_rgba(0,0,0,0.14)] focus-visible:ring-black/40'
+                  project.highlight
+                    ? isRenoir
+                      ? 'border-amber-400/45 bg-[#220e09]/95 text-amber-100 shadow-[0_0_24px_-4px_rgba(245,158,11,0.28)] hover:border-amber-300 hover:bg-[#2c130d] hover:shadow-[0_0_36px_-2px_rgba(255,255,255,0.35)] focus-visible:ring-amber-400'
+                      : 'border-red-500/40 bg-white text-black shadow-[0_0_24px_-4px_rgba(220,38,38,0.2)] hover:border-red-600 hover:shadow-[0_0_36px_rgba(220,38,38,0.25)] focus-visible:ring-red-600'
+                    : isRenoir
+                      ? 'border-amber-500/15 bg-[#150806]/80 text-amber-100 hover:border-white/40 hover:bg-[#24100c] hover:shadow-[0_0_28px_-2px_rgba(255,255,255,0.28)] focus-visible:ring-white/60'
+                      : 'border-black/10 bg-[#f6f5f2]/85 text-black hover:border-white hover:bg-white hover:shadow-[0_0_28px_rgba(255,255,255,0.95)] focus-visible:ring-black/40'
                 }`;
 
                 const inner = (
                   <>
+                    {/* Featured / Highlight badge */}
+                    {project.highlight && (
+                      <span className={`absolute top-2 right-9 z-20 text-[8px] font-black uppercase tracking-widest px-1.5 py-0.5 rounded shadow-sm ${
+                        isRenoir ? 'bg-amber-500/25 text-amber-300 border border-amber-500/40' : 'bg-red-500/10 text-red-600 border border-red-500/25'
+                      }`}>
+                        {t.featuredBadge}
+                      </span>
+                    )}
+
                     {/* Subtle white ambient illumination overlay on hover */}
                     <span
                       aria-hidden="true"
