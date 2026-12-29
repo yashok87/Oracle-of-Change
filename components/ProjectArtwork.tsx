@@ -7,7 +7,8 @@ export type ProjectArtId =
   | 'humanism'
   | 'faith'
   | 'hansard'
-  | 'studio';
+  | 'studio'
+  | 'talkfriend';
 
 interface ProjectArtworkProps {
   id: ProjectArtId;
@@ -209,6 +210,29 @@ export const ProjectArtwork: React.FC<ProjectArtworkProps> = ({ id, isRenoir }) 
           <rect x="14" y="14" width="20" height="20" rx="3" fill="none" stroke={isRenoir ? '#a855f7' : '#7c3aed'} strokeWidth="1.5" opacity="0.85" />
           <circle cx="24" cy="24" r="5" fill={isRenoir ? '#eab308' : '#7c3aed'} opacity="0.8" />
           <circle cx="31" cy="17" r="2" fill={isRenoir ? '#f43f5e' : '#ec4899'} opacity="0.85" />
+        </svg>
+      );
+
+    case 'talkfriend':
+      // Softened Conversational Companionship: two overlapping dialogue silhouettes & resonance dot
+      return (
+        <svg viewBox="0 0 48 48" className="w-full h-full" aria-hidden="true">
+          <rect width="48" height="48" fill={isRenoir ? '#190d0a' : '#f1efea'} />
+          <path
+            d="M10 15.5 C10 12.5 12.5 10.5 15.5 10.5 H26.5 C29.5 10.5 32 12.5 32 15.5 V22.5 C32 25.5 29.5 27.5 26.5 27.5 H17 L12 31.5 V27.5 C10.8 26.7 10 25 10 22.5 Z"
+            className="origin-center transition-transform duration-300 group-hover:-translate-x-0.5"
+            fill={isRenoir ? '#78350f' : '#3b82f6'}
+            opacity={isRenoir ? 0.55 : 0.42}
+          />
+          <path
+            d="M18 22.5 C18 19.5 20.5 17.5 23.5 17.5 H32.5 C35.5 17.5 38 19.5 38 22.5 V28.5 C38 31.5 35.5 33.5 32.5 33.5 V37.5 L27.5 33.5 H23.5 C20.5 33.5 18 31.5 18 28.5 Z"
+            className="origin-center transition-transform duration-300 group-hover:translate-x-0.5"
+            fill={isRenoir ? '#d97706' : '#dc2626'}
+            opacity={isRenoir ? 0.72 : 0.65}
+          />
+          <circle cx="24" cy="25.5" r="1.4" fill={isRenoir ? '#fef3c7' : '#ffffff'} opacity="0.85" />
+          <circle cx="28" cy="25.5" r="1.4" fill={isRenoir ? '#fef3c7' : '#ffffff'} opacity="0.85" />
+          <circle cx="32" cy="25.5" r="1.4" fill={isRenoir ? '#fef3c7' : '#ffffff'} opacity="0.85" />
         </svg>
       );
   }
